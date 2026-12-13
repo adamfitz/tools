@@ -228,7 +228,7 @@ extract_chapter() {
     #   Volume 2 - Chapter 10
     # ------------------------------------------------------
 
-    if [[ "$base" =~ [Cc][Hh][Aa][Pp][Tt][Ee][Rr][[:space:]_.-]*([0-9]+([.][0-9]+)?)($|[[:space:]_.-]) ]]; then
+    if [[ "$base" =~ [Cc][Hh][Aa][Pp][Tt][Ee][Rr][[:space:]_.-]*([0-9]+([.][0-9]+)?)($|[^[:alnum:]]) ]]; then
         printf '%s' "${BASH_REMATCH[1]}"
         return 0
     fi
@@ -253,7 +253,7 @@ extract_chapter() {
     #
     # ------------------------------------------------------
 
-    if [[ "$base" =~ (^|[^[:alpha:]])[Cc][Hh][[:space:]]*\.?[[:space:]]*([0-9]+([.][0-9]+)?)($|[[:space:]_.-]) ]]; then
+    if [[ "$base" =~ (^|[^[:alpha:]])[Cc][Hh][[:space:]]*\.?[[:space:]]*([0-9]+([.][0-9]+)?)($|[^[:alnum:]]) ]]; then
         printf '%s' "${BASH_REMATCH[2]}"
         return 0
     fi
@@ -276,7 +276,7 @@ extract_chapter() {
     # does not incorrectly become chapter 01.
     # ------------------------------------------------------
 
-    if [[ "$base" =~ ^([0-9]+([.][0-9]+)?)($|[[:space:]_.-]) ]]; then
+    if [[ "$base" =~ ^([0-9]+([.][0-9]+)?)($|[^[:alnum:]]) ]]; then
         printf '%s' "${BASH_REMATCH[1]}"
         return 0
     fi
