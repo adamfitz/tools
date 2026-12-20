@@ -259,7 +259,25 @@ extract_chapter() {
     fi
 
     # ------------------------------------------------------
-    # 3. Filename begins directly with a number
+    # 3. Chapter number after a series/title prefix
+    #
+    # Examples:
+    #   RuriDragon 007
+    #   RuriDragon c016
+    #   RuriDragon c024
+    #
+    # The optional "c" is accepted only when it follows a
+    # separator, so volume labels such as "v01" are not
+    # mistaken for chapter numbers.
+    # ------------------------------------------------------
+
+    if [[ "$base" =~ (^|[[:space:]_-])[Cc]?([0-9]+([.][0-9]+)?)($|[[:space:]_-]) ]]; then
+        printf '%s' "${BASH_REMATCH[2]}"
+        return 0
+    fi
+
+    # ------------------------------------------------------
+    # 4. Filename begins directly with a number
     #
     # Examples:
     #   1
